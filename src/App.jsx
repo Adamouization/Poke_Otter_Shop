@@ -137,6 +137,7 @@ function ContactForm() {
 
       if (!response.ok) throw new Error('Form submission failed')
       form.reset()
+      window.gtag?.('event', 'contact_form_submit')
       setStatus('success')
     } catch {
       setStatus('error')
