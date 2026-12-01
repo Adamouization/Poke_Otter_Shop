@@ -4,6 +4,21 @@ Poke Otter is a single-page storefront for an independent Pokemon card shop sell
 
 The site is intentionally static. There is no application server, database, authentication system, or custom checkout. Purchases happen on eBay UK.
 
+## Print an order insert (macOS)
+
+From the repo root, print one slip for an envelope:
+
+```sh
+uv run scripts/print_order.py --customer "Jamie" --date 2026-11-28 \
+  --card "Pikachu 025/165" --card "Eevee 133/165"
+```
+
+Repeat `--card` in packing order. Add `--preview` to see the slip without
+printing, or `--width 40` if long lines wrap on paper (default: 48).
+The script sends one raw ESC/POS job to `Printer_POS_80`. If the queue
+is renamed, use `lpstat -p` to find it and pass `--queue NAME`.
+The returned job ID confirms queue acceptance, not physical output.
+
 ## Features
 
 - Live eBay listings loaded from the Auction Nudge widget.
